@@ -1,0 +1,11 @@
+class PayBookingWalletParams {
+  final String payment_method;
+
+  PayBookingWalletParams({
+    required this.payment_method,
+  });
+
+  Map<String, dynamic> toJson() => {
+    "payment_method": payment_method,
+  };
+}

@@ -1,0 +1,46 @@
+# Wasat flavors — user (العميل) & provider (مقدّم الخدمة)
+# Run:  flutter pub run flutter_flavorizr
+# Then: flutter run --flavor user -t lib/main.dart
+#       flutter run --flavor provider -t lib/main.dart
+#
+# NOTE: bundle ids are final and must match the apps registered in Firebase.
+# Place each flavor's Firebase files under firebase/<flavor>/ before running.
+
+instructions:
+  - assets:download
+  - assets:extract
+  - android:androidManifest
+  - android:buildGradle
+  - android:dummyAssets
+  - ios:xcconfig
+  - ios:buildTargets
+  - ios:plist
+  - ios:dummyAssets
+  - ios:schema
+  - google:firebase
+  - ide:config
+
+flavors:
+  user:
+    app:
+      name: "Wasat"
+    android:
+      applicationId: "com.flutter.wasat"
+      firebase:
+        config: "firebase/user/google-services.json"
+    ios:
+      bundleId: "com.flutter.wasat"
+      firebase:
+        config: "firebase/user/GoogleService-Info.plist"
+
+  provider:
+    app:
+      name: "Wasat Provider"
+    android:
+      applicationId: "com.flutter.wasat.provider"
+      firebase:
+        config: "firebase/provider/google-services.json"
+    ios:
+      bundleId: "com.flutter.wasat.provider"
+      firebase:
+        config: "firebase/provider/GoogleService-Info.plist"

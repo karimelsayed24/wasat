@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "466907869865",
+    "project_id": "one1-a92b6",
+    "storage_bucket": "one1-a92b6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:466907869865:android:999bd45684419fbe1e6fb8",
+        "android_client_info": {
+          "package_name": "com.flutter.wasat.provider"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArn0ZV58kZibiLehCGLg7oBX9vMloH6N0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
