@@ -19,6 +19,7 @@ class _HomeProviderRequestsSection extends StatelessWidget {
             builder: (context, orders, _) {
               final requests = orders
                   .where((o) => o.status == BookingStatus.pending)
+                  .take(3)
                   .toList();
               if (requests.isEmpty) {
                 return const _NoRequests();
@@ -151,11 +152,7 @@ class _NoRequests extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.inbox_rounded,
-            size: 36.r,
-            color: AppColors.neutral400,
-          ),
+          Icon(Icons.inbox_rounded, size: 36.r, color: AppColors.neutral400),
           10.szH,
           Text(
             LocaleKeys.homeNoNewRequests,

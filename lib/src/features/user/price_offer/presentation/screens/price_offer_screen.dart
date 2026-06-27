@@ -9,9 +9,9 @@ import '../../../../../core/extensions/widgets/sized_box_helper.dart';
 import '../../../../../core/navigation/navigator.dart';
 import '../../../../../core/widgets/buttons/loading_button.dart';
 import '../../../../../core/widgets/scaffolds/default_scaffold.dart';
+import '../../../contracts/presentation/screens/contract_review_screen.dart';
 import '../../../home_tabs/my_booking_tab/entity/booking_entity.dart';
 import '../../../home_tabs/my_booking_tab/entity/orders_store.dart';
-import 'escrow_payment_screen.dart';
 
 /// Screen the CLIENT sees when a provider sends a milestone price offer.
 /// They can accept & pay the deposit, or reject the offer.
@@ -24,16 +24,9 @@ class PriceOfferScreen extends StatelessWidget {
   int get _deposit => (_total * 0.1).round();
 
   Future<void> _accept() async {
-    final paid = await Go.to<bool>(
-      EscrowPaymentScreen(
-        amount: _deposit,
-        label: LocaleKeys.orderDepositLabel,
-      ),
-    );
-    if (paid == true) {
-      OrdersStore.instance.acceptOffer(booking.id);
-      Go.back();
-    }
+    OrdersStore.instance.approveOffer(booking.id);
+    Go.back();
+    Go.to(ContractReviewScreen(booking: booking));
   }
 
   void _reject() {
@@ -173,15 +166,13 @@ class _ProviderHeaderCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  name,
-                  style: context.textStyle.s16.bold.setMainTextColor,
-                ),
+                Text(name, style: context.textStyle.s16.bold.setMainTextColor),
                 4.szH,
                 Text(
                   LocaleKeys.priceOfferSubtitle,
-                  style: context.textStyle.s12.regular
-                      .setColor(AppColors.neutral400),
+                  style: context.textStyle.s12.regular.setColor(
+                    AppColors.neutral400,
+                  ),
                 ),
               ],
             ),
@@ -202,10 +193,7 @@ class _MilestoneCard extends StatelessWidget {
   final OrderMilestone milestone;
   final int index;
 
-  const _MilestoneCard({
-    required this.milestone,
-    required this.index,
-  });
+  const _MilestoneCard({required this.milestone, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -235,8 +223,7 @@ class _MilestoneCard extends StatelessWidget {
           4.szH,
           Text(
             milestone.description,
-            style:
-                context.textStyle.s12.regular.setColor(AppColors.neutral400),
+            style: context.textStyle.s12.regular.setColor(AppColors.neutral400),
           ),
           12.szH,
           Divider(height: 1.h, thickness: 1, color: AppColors.border),
@@ -315,11 +302,7 @@ class _TotalRow extends StatelessWidget {
   final String value;
   final Color? valueColor;
 
-  const _TotalRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _TotalRow({required this.label, required this.value, this.valueColor});
 
   @override
   Widget build(BuildContext context) {
@@ -332,8 +315,9 @@ class _TotalRow extends StatelessWidget {
         ),
         Text(
           value,
-          style: context.textStyle.s14.bold
-              .setColor(valueColor ?? AppColors.main),
+          style: context.textStyle.s14.bold.setColor(
+            valueColor ?? AppColors.main,
+          ),
         ),
       ],
     );
@@ -422,8 +406,9 @@ class _BottomBar extends StatelessWidget {
                     ),
                     child: Text(
                       LocaleKeys.orderRejectShort,
-                      style:
-                          context.textStyle.s14.semiBold.setColor(AppColors.main),
+                      style: context.textStyle.s14.semiBold.setColor(
+                        AppColors.main,
+                      ),
                     ),
                   ),
                 ),

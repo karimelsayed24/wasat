@@ -1,9 +1,9 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../config/flavor/app_flavor.dart';
 import '../../../../config/language/locale_keys.g.dart';
 import '../../../../config/res/assets.gen.dart';
 import '../../../../config/res/config_imports.dart';
-import '../../../../core/shared/cubits/user_cubit/user_cubit.dart';
-import '../../../../core/widgets/dialogs/visitor_pop_up.dart';
 import '../../../../core/widgets/navigation_bar/navigation_bar_entity.dart';
 
 class HomeParams {
@@ -26,7 +26,7 @@ class HomeParams {
     switch (value) {
       case 1:
         return LocaleKeys.navServicePresenter;
-      
+
       case 2:
         return LocaleKeys.navMyBooking;
       default:
@@ -36,7 +36,7 @@ class HomeParams {
 
   void updateNavValue(int value) {
     // if (UserCubit.instance.isUserLoggedIn) {
-      selectedIndexNotifier.value = value;
+    selectedIndexNotifier.value = value;
     // } else {
     //   if (value == 0 || value == 4) {
     //     selectedIndexNotifier.value = value;
@@ -52,10 +52,12 @@ class HomeParams {
       icon: AppAssets.svg.appSvg.home.path,
     ),
     NavigationBarEntity(
-      text: LocaleKeys.navServicePresenter,
+      text: FlavorConfig.isProvider
+          ? LocaleKeys.myBookingsTabNew
+          : LocaleKeys.navServicePresenter,
       icon: AppAssets.svg.appSvg.services.path,
     ),
-   
+
     NavigationBarEntity(
       text: LocaleKeys.navMyBooking,
       icon: AppAssets.svg.appSvg.booking.path,

@@ -45,12 +45,7 @@ class _BookingDetailsBody extends StatelessWidget {
           ),
         ),
         if (bottomBar != null)
-          PositionedDirectional(
-            start: 0,
-            end: 0,
-            bottom: 0,
-            child: bottomBar,
-          ),
+          PositionedDirectional(start: 0, end: 0, bottom: 0, child: bottomBar),
       ],
     );
   }
@@ -76,6 +71,16 @@ class _BookingDetailsBody extends StatelessWidget {
     if (booking.status == BookingStatus.pending ||
         booking.status == BookingStatus.approvedPendingPayment) {
       return const _OrderBottomBar(child: _BookingCancelButton());
+    }
+
+    // Contract stage: both parties review and sign.
+    if (booking.status == BookingStatus.reviewingContract) {
+      return _OrderBottomBar(
+        child: LoadingButton(
+          title: 'الاطلاع على العقد',
+          onTap: () async => Go.to(ContractReviewScreen(booking: booking)),
+        ),
+      );
     }
 
     return null;
@@ -135,11 +140,7 @@ class _SendOfferButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.local_offer_rounded,
-              size: 18.r,
-              color: AppColors.white,
-            ),
+            Icon(Icons.local_offer_rounded, size: 18.r, color: AppColors.white),
             8.szW,
             Text(
               LocaleKeys.offerCreateTitle,

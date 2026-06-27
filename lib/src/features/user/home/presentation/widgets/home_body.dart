@@ -10,7 +10,9 @@ class _HomeBody extends StatelessWidget {
       case 0:
         return const HomeTabView();
       case 1:
-        return const ServicePresenterTabView();
+        return FlavorConfig.isProvider
+            ? const MyBookingTabView()
+            : const ServicePresenterTabView();
       case 2:
         return const MyBookingTabView();
       case 3:
