@@ -13,6 +13,7 @@ import '../../../../../../core/base_crud/code/presentation/cubit/base_cubit/asyn
 import '../../../../../../core/extensions/base_state.dart';
 import '../../../../../../core/extensions/context_extension.dart';
 import '../../../../../../core/extensions/text_style_extensions.dart';
+import '../../../../../../core/extensions/widgets/padding_extension.dart';
 import '../../../../../../core/extensions/widgets/sized_box_helper.dart';
 import '../../../../../../core/extensions/widgets/widget_extension.dart';
 import '../../../../../../core/helpers/helpers.dart';
@@ -24,9 +25,9 @@ import '../../../../../../core/widgets/badge_icon_widget.dart' show BadgeIconWid
 import '../../../../../../core/widgets/custom_messages.dart';
 import '../../../../../../core/widgets/dialogs/visitor_pop_up.dart';
 import '../../../../../../core/widgets/image_widgets/cached_image.dart';
-import '../../../../../../core/widgets/inner_app_bar.dart';
 import '../../../../../../core/widgets/universal_media/widgets.dart';
 import '../../../../../shared/notifications/presentation/cubits/unread_notification_count_cubit.dart';
+import '../../../../../shared/profile/presentation/screens/profile_info_screen.dart';
 import '../../../../../shared/settings/presentation/imports/view_imports.dart';
 import '../../../../notifications/presentation/imports/view_imports.dart';
 import '../../entity/more_menu_item_entity.dart';
@@ -37,3 +38,4 @@ part '../cubits/log_out_cubit.dart';
 part '../widgets/dialogs/log_out_dialog.dart';
 part '../widgets/more_menu_card_widget.dart';
 part '../widgets/profile_info_with_icons_widget.dart';
+part '../widgets/more_profile_header_widget.dart';

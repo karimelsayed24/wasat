@@ -10,6 +10,8 @@ import '../../../../../core/navigation/navigator.dart';
 import '../../../../../core/widgets/buttons/loading_button.dart';
 import '../../../../../core/widgets/fields/text_fields/default_text_field.dart';
 import '../../../../../core/widgets/scaffolds/default_scaffold.dart';
+import '../../../../user/home_tabs/my_booking_tab/entity/booking_entity.dart';
+import '../../../../user/home_tabs/my_booking_tab/entity/orders_store.dart';
 
 /// Editable draft of a single execution phase (milestone) in a price offer.
 class _MilestoneDraft {
@@ -31,7 +33,10 @@ class _MilestoneDraft {
 /// Provider flavor — compose a price offer made of one or more milestones,
 /// each with its own title, description, price and date range.
 class CreateOfferScreen extends StatefulWidget {
-  const CreateOfferScreen({super.key});
+  const CreateOfferScreen({super.key, required this.orderId});
+
+  /// The incoming order this offer is for.
+  final String orderId;
 
   @override
   State<CreateOfferScreen> createState() => _CreateOfferScreenState();
@@ -78,8 +83,20 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
     });
   }
 
+  String _fmt(DateTime? d) => d == null ? '' : '${d.day}/${d.month}';
+
   Future<void> _onSend() async {
-    // UI-only for now: real submit wires into the offers API later.
+    final milestones = [
+      for (final m in _milestones)
+        OrderMilestone(
+          title: m.titleController.text.trim(),
+          description: m.descController.text.trim(),
+          price: m.price,
+          startDate: _fmt(m.start),
+          endDate: _fmt(m.end),
+        ),
+    ];
+    OrdersStore.instance.sendOffer(widget.orderId, milestones);
     Go.back();
   }
 

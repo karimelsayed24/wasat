@@ -1,6 +1,267 @@
 import 'package:easy_localization/easy_localization.dart';
 
 abstract class LocaleKeys {
+  static const String _orderDetailsTitle = 'order_details_title';
+  static String get orderDetailsTitle => _orderDetailsTitle.tr();
+
+  static const String _orderServiceDesc = 'order_service_desc';
+  static String get orderServiceDesc => _orderServiceDesc.tr();
+
+  static const String _orderProviderLabel = 'order_provider_label';
+  static String get orderProviderLabel => _orderProviderLabel.tr();
+
+  static const String _orderPhases = 'order_phases';
+  static String get orderPhases => _orderPhases.tr();
+
+  static const String _orderAcceptOffer = 'order_accept_offer';
+  static String get orderAcceptOffer => _orderAcceptOffer.tr();
+
+  static const String _orderRejectOffer = 'order_reject_offer';
+  static String get orderRejectOffer => _orderRejectOffer.tr();
+
+  static const String _orderPayDeposit = 'order_pay_deposit';
+  static String get orderPayDeposit => _orderPayDeposit.tr();
+
+  static const String _orderPayPhase = 'order_pay_phase';
+  static String get orderPayPhase => _orderPayPhase.tr();
+
+  static const String _orderConfirmPhase = 'order_confirm_phase';
+  static String get orderConfirmPhase => _orderConfirmPhase.tr();
+
+  static const String _orderMarkDone = 'order_mark_done';
+  static String get orderMarkDone => _orderMarkDone.tr();
+
+  static const String _orderEscrowNote = 'order_escrow_note';
+  static String get orderEscrowNote => _orderEscrowNote.tr();
+
+  static const String _orderTotalAmount = 'order_total_amount';
+  static String get orderTotalAmount => _orderTotalAmount.tr();
+
+  static const String _orderPaidAmount = 'order_paid_amount';
+  static String get orderPaidAmount => _orderPaidAmount.tr();
+
+  static const String _orderRemainingAmount = 'order_remaining_amount';
+  static String get orderRemainingAmount => _orderRemainingAmount.tr();
+
+  static const String _orderRateNow = 'order_rate_now';
+  static String get orderRateNow => _orderRateNow.tr();
+
+  static const String _milestoneStatusUpcoming = 'milestone_status_upcoming';
+  static String get milestoneStatusUpcoming => _milestoneStatusUpcoming.tr();
+
+  static const String _milestoneStatusAwaitingPayment = 'milestone_status_awaiting_payment';
+  static String get milestoneStatusAwaitingPayment => _milestoneStatusAwaitingPayment.tr();
+
+  static const String _milestoneStatusInProgress = 'milestone_status_in_progress';
+  static String get milestoneStatusInProgress => _milestoneStatusInProgress.tr();
+
+  static const String _milestoneStatusAwaitingConfirm = 'milestone_status_awaiting_confirm';
+  static String get milestoneStatusAwaitingConfirm => _milestoneStatusAwaitingConfirm.tr();
+
+  static const String _milestoneStatusCompleted = 'milestone_status_completed';
+  static String get milestoneStatusCompleted => _milestoneStatusCompleted.tr();
+
+  static const String _milestoneNotStarted = 'milestone_not_started';
+  static String get milestoneNotStarted => _milestoneNotStarted.tr();
+
+  static const String _priceOfferTitle = 'price_offer_title';
+  static String get priceOfferTitle => _priceOfferTitle.tr();
+
+  static const String _priceOfferSubtitle = 'price_offer_subtitle';
+  static String get priceOfferSubtitle => _priceOfferSubtitle.tr();
+
+  static const String _offerNewBadge = 'offer_new_badge';
+  static String get offerNewBadge => _offerNewBadge.tr();
+
+  static const String _orderTotalProject = 'order_total_project';
+  static String get orderTotalProject => _orderTotalProject.tr();
+
+  static const String _orderDepositLabel = 'order_deposit_label';
+  static String get orderDepositLabel => _orderDepositLabel.tr();
+
+  static const String _orderRemainingPhases = 'order_remaining_phases';
+  static String get orderRemainingPhases => _orderRemainingPhases.tr();
+
+  static const String _offerPayNote = 'offer_pay_note';
+  static String get offerPayNote => _offerPayNote.tr();
+
+  static const String _orderAcceptPay = 'order_accept_pay';
+  static String get orderAcceptPay => _orderAcceptPay.tr();
+
+  static const String _orderRejectShort = 'order_reject_short';
+  static String get orderRejectShort => _orderRejectShort.tr();
+
+  static const String _orderTrackingTitle = 'order_tracking_title';
+  static String get orderTrackingTitle => _orderTrackingTitle.tr();
+
+  static const String _orderHeldSafe = 'order_held_safe';
+  static String get orderHeldSafe => _orderHeldSafe.tr();
+
+  static const String _orderOf = 'order_of';
+  static String get orderOf => _orderOf.tr();
+
+  static const String _orderConfirmReceivePay = 'order_confirm_receive_pay';
+  static String get orderConfirmReceivePay => _orderConfirmReceivePay.tr();
+
+  static const String _orderExecutionPhases = 'order_execution_phases';
+  static String get orderExecutionPhases => _orderExecutionPhases.tr();
+
+  static const String _ratingsCustomersOpinions = 'ratings_customers_opinions';
+  static String get ratingsCustomersOpinions => _ratingsCustomersOpinions.tr();
+
+  static const String _walletMyWallet = 'wallet_my_wallet';
+  static String get walletMyWallet => _walletMyWallet.tr();
+
+  static const String _walletAddBalance = 'wallet_add_balance';
+  static String get walletAddBalance => _walletAddBalance.tr();
+
+  static const String _walletHeldIn = 'wallet_held_in';
+  static String get walletHeldIn => _walletHeldIn.tr();
+
+  static const String _txnProjectPayment = 'txn_project_payment';
+  static String get txnProjectPayment => _txnProjectPayment.tr();
+
+  static const String _txnPhasePayment = 'txn_phase_payment';
+  static String get txnPhasePayment => _txnPhasePayment.tr();
+
+  static const String _txnRefund = 'txn_refund';
+  static String get txnRefund => _txnRefund.tr();
+
+  static const String _txnAddBalance = 'txn_add_balance';
+  static String get txnAddBalance => _txnAddBalance.tr();
+
+  static const String _requestServiceTitle = 'request_service_title';
+  static String get requestServiceTitle => _requestServiceTitle.tr();
+
+  static const String _requestServiceSubtitle = 'request_service_subtitle';
+  static String get requestServiceSubtitle => _requestServiceSubtitle.tr();
+
+  static const String _requestServiceNameLabel = 'request_service_name_label';
+  static String get requestServiceNameLabel => _requestServiceNameLabel.tr();
+
+  static const String _requestServiceNameHint = 'request_service_name_hint';
+  static String get requestServiceNameHint => _requestServiceNameHint.tr();
+
+  static const String _requestServiceDescLabel = 'request_service_desc_label';
+  static String get requestServiceDescLabel => _requestServiceDescLabel.tr();
+
+  static const String _requestServiceDescHint = 'request_service_desc_hint';
+  static String get requestServiceDescHint => _requestServiceDescHint.tr();
+
+  static const String _requestServiceBudgetLabel = 'request_service_budget_label';
+  static String get requestServiceBudgetLabel => _requestServiceBudgetLabel.tr();
+
+  static const String _requestServiceAttach = 'request_service_attach';
+  static String get requestServiceAttach => _requestServiceAttach.tr();
+
+  static const String _requestServiceSubmit = 'request_service_submit';
+  static String get requestServiceSubmit => _requestServiceSubmit.tr();
+
+  static const String _ratingsTitle = 'ratings_title';
+  static String get ratingsTitle => _ratingsTitle.tr();
+
+  static const String _ratingsMyRatings = 'ratings_my_ratings';
+  static String get ratingsMyRatings => _ratingsMyRatings.tr();
+
+  static const String _ratingsAverage = 'ratings_average';
+  static String get ratingsAverage => _ratingsAverage.tr();
+
+  static const String _ratingsCountLabel = 'ratings_count_label';
+  static String get ratingsCountLabel => _ratingsCountLabel.tr();
+
+  static const String _ratingsEmpty = 'ratings_empty';
+  static String get ratingsEmpty => _ratingsEmpty.tr();
+
+  static const String _walletTitle = 'wallet_title';
+  static String get walletTitle => _walletTitle.tr();
+
+  static const String _walletAvailableBalance = 'wallet_available_balance';
+  static String get walletAvailableBalance => _walletAvailableBalance.tr();
+
+  static const String _walletHeldBalance = 'wallet_held_balance';
+  static String get walletHeldBalance => _walletHeldBalance.tr();
+
+  static const String _walletTransactions = 'wallet_transactions';
+  static String get walletTransactions => _walletTransactions.tr();
+
+  static const String _walletWithdraw = 'wallet_withdraw';
+  static String get walletWithdraw => _walletWithdraw.tr();
+
+  static const String _walletNoTransactions = 'wallet_no_transactions';
+  static String get walletNoTransactions => _walletNoTransactions.tr();
+
+  static const String _walletCurrency = 'wallet_currency';
+  static String get walletCurrency => _walletCurrency.tr();
+
+  static const String _profileRequestService = 'profile_request_service';
+  static String get profileRequestService => _profileRequestService.tr();
+
+  static const String _profileCreateContract = 'profile_create_contract';
+  static String get profileCreateContract => _profileCreateContract.tr();
+
+  static const String _contractsTitle = 'contracts_title';
+  static String get contractsTitle => _contractsTitle.tr();
+
+  static const String _contractsSubtitle = 'contracts_subtitle';
+  static String get contractsSubtitle => _contractsSubtitle.tr();
+
+  static const String _contractTemplateMedia = 'contract_template_media';
+  static String get contractTemplateMedia => _contractTemplateMedia.tr();
+
+  static const String _contractTemplatePhotographer = 'contract_template_photographer';
+  static String get contractTemplatePhotographer => _contractTemplatePhotographer.tr();
+
+  static const String _contractTemplateDesign = 'contract_template_design';
+  static String get contractTemplateDesign => _contractTemplateDesign.tr();
+
+  static const String _contractPhasesCount = 'contract_phases_count';
+  static String get contractPhasesCount => _contractPhasesCount.tr();
+
+  static const String _contractDetailTitle = 'contract_detail_title';
+  static String get contractDetailTitle => _contractDetailTitle.tr();
+
+  static const String _contractTotal = 'contract_total';
+  static String get contractTotal => _contractTotal.tr();
+
+  static const String _contractCreateSend = 'contract_create_send';
+  static String get contractCreateSend => _contractCreateSend.tr();
+
+  static const String _contractPhased = 'contract_phased';
+  static String get contractPhased => _contractPhased.tr();
+
+  static const String _contractSingle = 'contract_single';
+  static String get contractSingle => _contractSingle.tr();
+
+  static const String _contractTermsLabel = 'contract_terms_label';
+  static String get contractTermsLabel => _contractTermsLabel.tr();
+
+  static const String _contractTermsHint = 'contract_terms_hint';
+  static String get contractTermsHint => _contractTermsHint.tr();
+
+  static const String _contractSpecsLabel = 'contract_specs_label';
+  static String get contractSpecsLabel => _contractSpecsLabel.tr();
+
+  static const String _contractSpecsHint = 'contract_specs_hint';
+  static String get contractSpecsHint => _contractSpecsHint.tr();
+
+  static const String _contractDeliveryDate = 'contract_delivery_date';
+  static String get contractDeliveryDate => _contractDeliveryDate.tr();
+
+  static const String _contractPhaseTitleHint = 'contract_phase_title_hint';
+  static String get contractPhaseTitleHint => _contractPhaseTitleHint.tr();
+
+  static const String _contractSentSuccess = 'contract_sent_success';
+  static String get contractSentSuccess => _contractSentSuccess.tr();
+
+  static const String _profileAboutTitle = 'profile_about_title';
+  static String get profileAboutTitle => _profileAboutTitle.tr();
+
+  static const String _profilePortfolioTitle = 'profile_portfolio_title';
+  static String get profilePortfolioTitle => _profilePortfolioTitle.tr();
+
+  static const String _profileCompletedOrders = 'profile_completed_orders';
+  static String get profileCompletedOrders => _profileCompletedOrders.tr();
+
   static const String _areYouSureYouWantToDeleteAccount = 'are_you_sure_you_want_to_delete_account';
   static String get areYouSureYouWantToDeleteAccount => _areYouSureYouWantToDeleteAccount.tr();
 
@@ -640,6 +901,12 @@ abstract class LocaleKeys {
   static const String _onboardingSubtitleTwo = 'onboarding_subtitle_two';
   static String get onboardingSubtitleTwo => _onboardingSubtitleTwo.tr();
 
+  static const String _onboardingTitleThree = 'onboarding_title_three';
+  static String get onboardingTitleThree => _onboardingTitleThree.tr();
+
+  static const String _onboardingSubtitleThree = 'onboarding_subtitle_three';
+  static String get onboardingSubtitleThree => _onboardingSubtitleThree.tr();
+
   static const String _onboardingStartJourney = 'onboarding_start_journey';
   static String get onboardingStartJourney => _onboardingStartJourney.tr();
 
@@ -670,6 +937,18 @@ abstract class LocaleKeys {
   static const String _authAddPhoto = 'auth_add_photo';
   static String get authAddPhoto => _authAddPhoto.tr();
 
+  static const String _authEmailLabel = 'auth_email_label';
+  static String get authEmailLabel => _authEmailLabel.tr();
+
+  static const String _authEmailHint = 'auth_email_hint';
+  static String get authEmailHint => _authEmailHint.tr();
+
+  static const String _authViaPhone = 'auth_via_phone';
+  static String get authViaPhone => _authViaPhone.tr();
+
+  static const String _authViaEmail = 'auth_via_email';
+  static String get authViaEmail => _authViaEmail.tr();
+
   static const String _providerRegisterSubtitle = 'provider_register_subtitle';
   static String get providerRegisterSubtitle => _providerRegisterSubtitle.tr();
 
@@ -684,6 +963,15 @@ abstract class LocaleKeys {
 
   static const String _authBankSection = 'auth_bank_section';
   static String get authBankSection => _authBankSection.tr();
+
+  static const String _authPortfolioSection = 'auth_portfolio_section';
+  static String get authPortfolioSection => _authPortfolioSection.tr();
+
+  static const String _authPortfolioHint = 'auth_portfolio_hint';
+  static String get authPortfolioHint => _authPortfolioHint.tr();
+
+  static const String _authPortfolioAdd = 'auth_portfolio_add';
+  static String get authPortfolioAdd => _authPortfolioAdd.tr();
 
   static const String _authBankNameLabel = 'auth_bank_name_label';
   static String get authBankNameLabel => _authBankNameLabel.tr();
@@ -868,6 +1156,15 @@ abstract class LocaleKeys {
   static const String _homePresentersTitle = 'home_presenters_title';
   static String get homePresentersTitle => _homePresentersTitle.tr();
 
+  static const String _homeTopRated = 'home_top_rated';
+  static String get homeTopRated => _homeTopRated.tr();
+
+  static const String _homeNewRequests = 'home_new_requests';
+  static String get homeNewRequests => _homeNewRequests.tr();
+
+  static const String _homeNoNewRequests = 'home_no_new_requests';
+  static String get homeNoNewRequests => _homeNoNewRequests.tr();
+
   static const String _homeViewAll = 'home_view_all';
   static String get homeViewAll => _homeViewAll.tr();
 
@@ -996,6 +1293,9 @@ abstract class LocaleKeys {
 
   static const String _myBookingsTitle = 'my_bookings_title';
   static String get myBookingsTitle => _myBookingsTitle.tr();
+
+  static const String _ordersTabAll = 'orders_tab_all';
+  static String get ordersTabAll => _ordersTabAll.tr();
 
   static const String _myBookingsSubtitle = 'my_bookings_subtitle';
   static String get myBookingsSubtitle => _myBookingsSubtitle.tr();

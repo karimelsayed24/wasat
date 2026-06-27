@@ -12,10 +12,8 @@ class _HomeBody extends StatelessWidget {
       case 1:
         return const ServicePresenterTabView();
       case 2:
-        return const MapTabView();
-      case 3:
         return const MyBookingTabView();
-      case 4:
+      case 3:
         return const MoreTabView();
       default:
         return const SizedBox.shrink();

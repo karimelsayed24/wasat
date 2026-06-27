@@ -5,15 +5,24 @@ class _MyBookingCard extends StatelessWidget {
 
   final BookingEntity booking;
 
-  void _openDetails() => Go.to(BookingDetailsScreen(booking: booking));
+  void _openDetails() {
+    // An order awaiting the provider's price offer opens the offer screen
+    // (review → accept & pay); everything else opens order tracking.
+    if (booking.status == BookingStatus.approvedPendingPayment) {
+      Go.to(PriceOfferScreen(booking: booking));
+    } else {
+      Go.to(BookingDetailsScreen(booking: booking));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final status = booking.status;
     return GestureDetector(
       onTap: _openDetails,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: EdgeInsets.all(AppPadding.pW12),
+        padding: EdgeInsets.all(AppPadding.pW16),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(AppCircular.r16),
@@ -23,131 +32,56 @@ class _MyBookingCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // header: status chip + order number
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _BookingThumbnail(
-                  thumbnail: booking.thumbnail,
-                  onTap: _openDetails,
-                ),
-                12.szW,
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              booking.providerName,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.textStyle.s14.bold.setMainTextColor,
-                            ),
-                          ),
-                          8.szW,
-                          _BookingStatusChip(status: booking.status),
-                        ],
-                      ),
-                      8.szH,
-                      Row(
-                        children: [
-                          Text(
-                            '${booking.price}',
-                            style: context.textStyle.s16.bold.copyWith(
-                              color: AppColors.primary600,
-                            ),
-                          ),
-                          2.szW,
-                          AppAssets.svg.appSvg.ryal.svg(
-                            width: 12.w,
-                            height: 13.h,
-                            colorFilter: const ColorFilter.mode(
-                              AppColors.primary600,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ],
-                      ),
-                      6.szH,
-                      Row(
-                        children: [
-                          AppAssets.svg.appSvg.calendar.svg(
-                            width: 14.w,
-                            height: 14.h,
-                            colorFilter: const ColorFilter.mode(
-                              AppColors.greyDarkHover,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                          6.szW,
-                          Flexible(
-                            child: Text(
-                              '${LocaleKeys.myBookingsBookingDateLabel.tr()} : ${booking.date}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.textStyle.s12.regular.copyWith(
-                                color: AppColors.greyDarkHover,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                _BookingStatusChip(status: status),
+                const Spacer(),
+                Text(
+                  booking.orderNumber,
+                  style: context.textStyle.s12.bold.copyWith(
+                    color: AppColors.neutral400,
                   ),
                 ),
               ],
             ),
-            if (booking.status.showsProgress) ...[
-              12.szH,
-              _BookingProgressBar(
-                percent: booking.progressPercent,
-                color: booking.status.accentColor,
-              ),
-            ],
+            12.szH,
+            // service title
+            Text(
+              booking.serviceTitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: context.textStyle.s15.bold.setMainTextColor,
+            ),
+            8.szH,
+            // provider name
+            Row(
+              children: [
+                Icon(
+                  Icons.person_outline_rounded,
+                  size: 15.r,
+                  color: AppColors.greyDarkActive,
+                ),
+                6.szW,
+                Expanded(
+                  child: Text(
+                    booking.providerName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textStyle.s12.regular.copyWith(
+                      color: AppColors.neutral600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (status.showsProgress)
+              _BookingProgressBlock(booking: booking)
+            else
+              _BookingPlainFooter(booking: booking),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _BookingThumbnail extends StatelessWidget {
-  const _BookingThumbnail({required this.thumbnail, required this.onTap});
-
-  final String? thumbnail;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppCircular.r12);
-    if (thumbnail == null) {
-      return Container(
-        width: 76.w,
-        height: 76.h,
-        decoration: BoxDecoration(
-          color: AppColors.primary50,
-          borderRadius: radius,
-        ),
-        child: Center(
-          child: AppAssets.svg.appSvg.calendar.svg(
-            width: 26.w,
-            height: 26.h,
-            colorFilter: const ColorFilter.mode(
-              AppColors.primary300,
-              BlendMode.srcIn,
-            ),
-          ),
-        ),
-      );
-    }
-    return CachedImage(
-      url: thumbnail!,
-      width: 76.w,
-      height: 76.h,
-      fit: BoxFit.cover,
-      borderRadius: radius,
-      onTap: onTap,
     );
   }
 }
@@ -160,46 +94,50 @@ class _BookingStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsetsDirectional.symmetric(
-        horizontal: 10.w,
-        vertical: 4.h,
-      ),
+      padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
         color: status.softColor,
         borderRadius: BorderRadius.circular(AppCircular.r20),
       ),
       child: Text(
         status.labelKey.tr(),
-        style: context.textStyle.s11.medium.copyWith(color: status.accentColor),
+        style: context.textStyle.s11.medium.copyWith(
+          color: status.accentColor,
+        ),
       ),
     );
   }
 }
 
-class _BookingProgressBar extends StatelessWidget {
-  const _BookingProgressBar({required this.percent, required this.color});
+/// Progress block shown for current / completed orders: phase counter,
+/// percentage, progress bar and a price + date footer row.
+class _BookingProgressBlock extends StatelessWidget {
+  const _BookingProgressBlock({required this.booking});
 
-  final int percent;
-  final Color color;
+  final BookingEntity booking;
 
   @override
   Widget build(BuildContext context) {
-    final value = (percent.clamp(0, 100)) / 100;
+    final status = booking.status;
+    final percent = booking.progressPercent.clamp(0, 100);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        14.szH,
         Row(
           children: [
             Text(
-              LocaleKeys.myBookingsProgressDone.tr(),
+              '${LocaleKeys.offerMilestone} ${booking.currentPhaseNumber} ${LocaleKeys.orderOf} ${booking.totalPhases}',
               style: context.textStyle.s11.regular.copyWith(
-                color: AppColors.greyDarkHover,
+                color: AppColors.neutral600,
               ),
             ),
             const Spacer(),
             Text(
-              '$percent%',
-              style: context.textStyle.s12.bold.copyWith(color: color),
+              '${LocaleKeys.myBookingsProgressDone} $percent%',
+              style: context.textStyle.s12.bold.copyWith(
+                color: status.accentColor,
+              ),
             ),
           ],
         ),
@@ -207,11 +145,69 @@ class _BookingProgressBar extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(AppCircular.r8),
           child: LinearProgressIndicator(
-            value: value,
-            minHeight: 6.h,
+            value: percent / 100,
+            minHeight: 8.h,
             backgroundColor: AppColors.grey1,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
+            valueColor: AlwaysStoppedAnimation<Color>(status.accentColor),
           ),
+        ),
+        12.szH,
+        Row(
+          children: [
+            Text(
+              '${booking.price} ${LocaleKeys.walletCurrency}',
+              style: context.textStyle.s16.bold.setMainTextColor,
+            ),
+            const Spacer(),
+            Text(
+              booking.date,
+              style: context.textStyle.s11.regular.copyWith(
+                color: AppColors.neutral400,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Footer for new / awaiting-offer / cancelled orders: divider then the
+/// price (when an offer exists) at the START and the date at the END.
+class _BookingPlainFooter extends StatelessWidget {
+  const _BookingPlainFooter({required this.booking});
+
+  final BookingEntity booking;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        12.szH,
+        const Divider(height: 1, thickness: 1, color: AppColors.border),
+        12.szH,
+        Row(
+          children: [
+            if (booking.price > 0)
+              Text(
+                '${booking.price} ${LocaleKeys.walletCurrency}',
+                style: context.textStyle.s16.bold.setMainTextColor,
+              )
+            else
+              Text(
+                '—',
+                style: context.textStyle.s14.regular.copyWith(
+                  color: AppColors.neutral400,
+                ),
+              ),
+            const Spacer(),
+            Text(
+              booking.date,
+              style: context.textStyle.s11.regular.copyWith(
+                color: AppColors.neutral400,
+              ),
+            ),
+          ],
         ),
       ],
     );

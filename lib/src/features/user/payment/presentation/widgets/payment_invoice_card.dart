@@ -69,9 +69,23 @@ class PaymentInvoiceCard extends StatelessWidget {
             ),
             child: Row(
               children: [
+                Text(
+                  LocaleKeys.bookingInvoiceTotal,
+                  style: context.textStyle.s14.bold.copyWith(
+                    color: AppColors.primary700,
+                  ),
+                ),
+                const Spacer(),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    Text(
+                      '${invoice.total}',
+                      style: context.textStyle.s18.bold.copyWith(
+                        color: AppColors.primary700,
+                      ),
+                    ),
+                    4.szW,
                     AppAssets.svg.appSvg.ryal.svg(
                       width: 14.w,
                       height: 16.h,
@@ -80,21 +94,7 @@ class PaymentInvoiceCard extends StatelessWidget {
                         BlendMode.srcIn,
                       ),
                     ),
-                    4.szW,
-                    Text(
-                      '${invoice.total}',
-                      style: context.textStyle.s18.bold.copyWith(
-                        color: AppColors.primary700,
-                      ),
-                    ),
                   ],
-                ),
-                const Spacer(),
-                Text(
-                  LocaleKeys.bookingInvoiceTotal,
-                  style: context.textStyle.s14.bold.copyWith(
-                    color: AppColors.primary700,
-                  ),
                 ),
               ],
             ),
@@ -120,10 +120,24 @@ class _InvoiceLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
+        Text(
+          label,
+          style: context.textStyle.s14.regular.copyWith(
+            color: AppColors.neutral600,
+          ),
+        ),
+        const Spacer(),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Text(
+              value,
+              style: context.textStyle.s14.medium.copyWith(
+                color: AppColors.neutral700,
+              ),
+            ),
             if (showCurrency) ...[
+              4.szW,
               AppAssets.svg.appSvg.ryal.svg(
                 width: 12.w,
                 height: 13.h,
@@ -132,22 +146,8 @@ class _InvoiceLine extends StatelessWidget {
                   BlendMode.srcIn,
                 ),
               ),
-              4.szW,
             ],
-            Text(
-              value,
-              style: context.textStyle.s14.medium.copyWith(
-                color: AppColors.neutral700,
-              ),
-            ),
           ],
-        ),
-        const Spacer(),
-        Text(
-          label,
-          style: context.textStyle.s14.regular.copyWith(
-            color: AppColors.neutral600,
-          ),
         ),
       ],
     );

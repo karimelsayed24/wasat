@@ -24,39 +24,39 @@ class _PresenterListCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _PresenterAvatar(imageUrl: presenter.imageUrl, onTap: _openProfile),
+            _PresenterAvatar(
+              imageUrl: presenter.imageUrl ?? presenter.imageUrls.first,
+              onTap: _openProfile,
+            ),
             12.szW,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          presenter.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.textStyle.s14.bold.setMainTextColor,
-                        ),
-                      ),
-                      8.szW,
-                      _RatingPill(rating: presenter.rating),
-                    ],
+                  Text(
+                    presenter.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textStyle.s14.bold.setMainTextColor,
                   ),
-                  8.szH,
-                  _IconRow(
+                  6.szH,
+                  _MetaRow(
                     icon: Icons.access_time_rounded,
                     text:
                         '${LocaleKeys.presenterWorkingHoursShort.tr()} : ${presenter.workingHours}',
                   ),
-                  6.szH,
-                  _IconRow(
+                  4.szH,
+                  _MetaRow(
                     icon: Icons.location_on_outlined,
                     text: presenter.location,
                   ),
                 ],
               ),
+            ),
+            8.szW,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [_RatingPill(rating: presenter.rating)],
             ),
           ],
         ),
@@ -74,25 +74,31 @@ class _PresenterAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppCircular.r12);
-    if (imageUrl == null) {
-      return Container(
-        width: 68.w,
-        height: 68.h,
-        decoration: BoxDecoration(
-          color: AppColors.primary50,
-          borderRadius: radius,
-        ),
-        child: Icon(
-          Icons.storefront_rounded,
-          size: 28.r,
-          color: AppColors.primary300,
+    if (imageUrl == null || imageUrl!.isEmpty) {
+      return GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          width: 64.w,
+          height: 64.h,
+          decoration: BoxDecoration(
+            color: AppColors.primary50,
+            borderRadius: radius,
+          ),
+          child: Center(
+            child: Icon(
+              Icons.person_rounded,
+              size: 30.r,
+              color: AppColors.primary300,
+            ),
+          ),
         ),
       );
     }
     return CachedImage(
       url: imageUrl!,
-      width: 68.w,
-      height: 68.h,
+      width: 64.w,
+      height: 64.h,
       fit: BoxFit.cover,
       borderRadius: radius,
       onTap: onTap,
@@ -130,8 +136,8 @@ class _RatingPill extends StatelessWidget {
   }
 }
 
-class _IconRow extends StatelessWidget {
-  const _IconRow({required this.icon, required this.text});
+class _MetaRow extends StatelessWidget {
+  const _MetaRow({required this.icon, required this.text});
 
   final IconData icon;
   final String text;
@@ -142,15 +148,14 @@ class _IconRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 13.r, color: AppColors.greyDarkActive),
-        4.szW,
+        6.szW,
         Flexible(
           child: Text(
             text,
-            textAlign: TextAlign.right,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: context.textStyle.s11.regular.copyWith(
-              color: AppColors.greyDarkActive,
+              color: AppColors.neutral600,
             ),
           ),
         ),

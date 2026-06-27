@@ -12,23 +12,24 @@ class _PresenterTabBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 18.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          12.szH,
+          14.szH,
           const _PresenterTopActions(),
           18.szH,
           _PresenterTabsBar(
             selectedIndex: selectedTab,
             onChanged: onTabChanged,
           ),
-          14.szH,
+          16.szH,
           Expanded(
             child: ListView.separated(
               physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.only(top: 2.h, bottom: 24.h),
               itemCount: PresenterEntity.mock.length,
-              separatorBuilder: (_, _) => 10.szH,
+              separatorBuilder: (_, _) => 14.szH,
               itemBuilder: (_, i) =>
                   _PresenterListCard(presenter: PresenterEntity.mock[i]),
             ),

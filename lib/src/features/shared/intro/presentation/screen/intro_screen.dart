@@ -6,11 +6,9 @@ class IntroScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale;
-    return BlocProvider(
-      create: (_) => AppIntroCubit()..fetchAppIntro(),
-      child: const Scaffold(
-        body: _OnboardingBody(),
-      ),
+    return const Scaffold(
+      backgroundColor: AppColors.main,
+      body: _OnboardingBody(),
     );
   }
 }

@@ -45,6 +45,40 @@ class CachedImage extends StatelessWidget {
     final devicePixelRatio = MediaQuery.of(context).devicePixelRatio;
     final bool haveRadius = BoxShape.circle != boxShape;
 
+    // Guard: empty / host-less URLs (e.g. a not-yet-loaded user image) would
+    // crash CachedNetworkImage ("No host specified in URI"). Show a graceful
+    // placeholder instead.
+    final trimmedUrl = url.trim();
+    final parsedUri = Uri.tryParse(trimmedUrl);
+    final hasValidUrl = trimmedUrl.isNotEmpty &&
+        parsedUri != null &&
+        parsedUri.host.isNotEmpty;
+    if (!hasValidUrl) {
+      return Container(
+        width: width,
+        height: height,
+        alignment: alignment ?? Alignment.center,
+        decoration: BoxDecoration(
+          color: bgColor ?? AppColors.primary50,
+          borderRadius: haveRadius
+              ? borderRadius ?? BorderRadius.circular(AppCircular.r2)
+              : null,
+          shape: boxShape ?? BoxShape.rectangle,
+          border: Border.all(
+            color: borderColor ?? Colors.transparent,
+            width: borderWidth ?? 1,
+          ),
+        ),
+        child: placeHolder ??
+            child ??
+            Icon(
+              Icons.person_rounded,
+              color: AppColors.primary300,
+              size: (width ?? 40) * 0.5,
+            ),
+      );
+    }
+
     // Helper function to safely calculate cache dimensions
     int? calculateCacheDimension(double? dimension) {
       if (dimension == null) return null;

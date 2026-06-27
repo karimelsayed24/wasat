@@ -2,10 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../../cubits/get_profile_cubit.dart';
-import '../../../../../../cubits/update_profile_cubit.dart';
-import '../../../../../../models/get_profile_params.dart';
-import '../../../../../../models/update_profile_params.dart';
 import '../../../../../config/language/locale_keys.g.dart';
 import '../../../../../config/res/config_imports.dart';
 import '../../../../../core/extensions/context_extension.dart';
@@ -28,34 +24,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late final _nameController = TextEditingController(
     text: UserCubit.instance.user.fullName,
   );
-  final _getProfileCubit = GetProfileCubit();
-  final _updateCubit = UpdateProfileCubit();
 
-  @override
-  void initState() {
-    super.initState();
-    _loadProfile();
-  }
-
-  Future<void> _loadProfile() async {
-    await _getProfileCubit.getProfile(GetProfileParams());
-    if (!mounted || !_getProfileCubit.state.isSuccess) return;
-    final user = _getProfileCubit.state.data!.data;
-    await UserCubit.instance.updateUser(
-      UserCubit.instance.user.copyWith(fullName: user.name),
-    );
-    if (!mounted) return;
-    _nameController.text = user.name;
-  }
-
+  // UI-only: persist the edited name locally, no profile API call.
   Future<void> _onSave() async {
-    await _updateCubit.updateProfile(
-      UpdateProfileParams(name: _nameController.text.trim()),
-    );
-    if (!mounted || !_updateCubit.state.isSuccess) return;
-    final user = _updateCubit.state.data!.data;
     await UserCubit.instance.updateUser(
-      UserCubit.instance.user.copyWith(fullName: user.name),
+      UserCubit.instance.user.copyWith(fullName: _nameController.text.trim()),
     );
     if (!mounted) return;
     Go.back();
@@ -64,8 +37,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   void dispose() {
     _nameController.dispose();
-    _getProfileCubit.close();
-    _updateCubit.close();
     super.dispose();
   }
 

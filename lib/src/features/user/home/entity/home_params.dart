@@ -26,9 +26,8 @@ class HomeParams {
     switch (value) {
       case 1:
         return LocaleKeys.navServicePresenter;
+      
       case 2:
-        return LocaleKeys.navMap;
-      case 3:
         return LocaleKeys.navMyBooking;
       default:
         return ConstantManager.emptyText;
@@ -56,10 +55,7 @@ class HomeParams {
       text: LocaleKeys.navServicePresenter,
       icon: AppAssets.svg.appSvg.services.path,
     ),
-    NavigationBarEntity(
-      text: LocaleKeys.navMap,
-      icon: AppAssets.svg.appSvg.map.path,
-    ),
+   
     NavigationBarEntity(
       text: LocaleKeys.navMyBooking,
       icon: AppAssets.svg.appSvg.booking.path,

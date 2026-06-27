@@ -2,8 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../../cubits/get_profile_cubit.dart';
-import '../../../../../../models/get_profile_params.dart';
 import '../../../../../config/language/locale_keys.g.dart';
 import '../../../../../config/res/assets.gen.dart';
 import '../../../../../config/res/config_imports.dart';
@@ -24,31 +22,9 @@ class ProfileInfoScreen extends StatefulWidget {
 }
 
 class _ProfileInfoScreenState extends State<ProfileInfoScreen> {
-  final _cubit = GetProfileCubit();
-  late String _name = UserCubit.instance.user.fullName;
-  late String _phone = UserCubit.instance.user.phoneNumber;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    await _cubit.getProfile(GetProfileParams());
-    if (!mounted || !_cubit.state.isSuccess) return;
-    final user = _cubit.state.data!.data;
-    setState(() {
-      _name = user.name;
-      _phone = user.phone;
-    });
-  }
-
-  @override
-  void dispose() {
-    _cubit.close();
-    super.dispose();
-  }
+  // UI-only: read the locally stored user (no profile API call).
+  final String _name = UserCubit.instance.user.fullName;
+  final String _phone = UserCubit.instance.user.phoneNumber;
 
   @override
   Widget build(BuildContext context) {

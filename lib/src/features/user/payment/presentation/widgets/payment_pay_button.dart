@@ -7,40 +7,24 @@ class PaymentPayButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        height: 54.h,
-        decoration: BoxDecoration(
-          gradient: AppColors.gradient,
-          borderRadius: BorderRadius.circular(AppCircular.r16),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.30),
-              offset: const Offset(0, 6),
-              blurRadius: 16,
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              LocaleKeys.paymentPayNowBtn,
-              style: context.textStyle.s16.bold.setWhiteColor,
-            ),
-            9.szW,
-            AppAssets.svg.appSvg.creditCard.svg(
-              width: 22.w,
-              height: 22.h,
-              colorFilter: const ColorFilter.mode(
-                AppColors.white,
-                BlendMode.srcIn,
-              ),
-            ),
-          ],
-        ),
+    return LoadingButton.withWidget(
+      height: 54.h,
+      borderRadius: AppCircular.r16,
+      onTap: () async => onTap(),
+      titleAsWidget: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.lock_rounded,
+            size: 20.r,
+            color: AppColors.white,
+          ),
+          9.szW,
+          Text(
+            LocaleKeys.paymentPayNowBtn,
+            style: context.textStyle.s16.bold.setWhiteColor,
+          ),
+        ],
       ),
     );
   }

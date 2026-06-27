@@ -35,76 +35,14 @@ class _SplashBodyState extends State<_SplashBody>
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.secondary800,
-            AppColors.secondary600,
-            AppColors.primary500,
-          ],
-          stops: [0.0, 0.55, 1.0],
+    return BrandHeroBackground(
+      deep: FlavorConfig.isProvider,
+      child: SafeArea(
+        child: FadeTransition(
+          opacity: _fade,
+          child: _SplashContent(scale: _scale),
         ),
       ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          const _SplashGlow(),
-          SafeArea(
-            child: FadeTransition(
-              opacity: _fade,
-              child: _SplashContent(scale: _scale),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Soft decorative blobs behind the logo for depth.
-class _SplashGlow extends StatelessWidget {
-  const _SplashGlow();
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        PositionedDirectional(
-          top: -context.width * 0.25,
-          end: -context.width * 0.2,
-          child: _Blob(
-            size: context.width * 0.7,
-            color: AppColors.white.withValues(alpha: 0.06),
-          ),
-        ),
-        PositionedDirectional(
-          bottom: context.height * 0.1,
-          start: -context.width * 0.3,
-          child: _Blob(
-            size: context.width * 0.8,
-            color: AppColors.forth.withValues(alpha: 0.18),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _Blob extends StatelessWidget {
-  const _Blob({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
 }
@@ -124,27 +62,9 @@ class _SplashContent extends StatelessWidget {
           const Spacer(flex: 4),
           ScaleTransition(
             scale: scale,
-            child: Container(
-              padding: EdgeInsets.all(22.r),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(AppCircular.r40),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.black.withValues(alpha: 0.18),
-                    blurRadius: 30,
-                    offset: const Offset(0, 12),
-                  ),
-                ],
-              ),
-              child: AppAssets.svg.appSvg.appLogo.image(
-                width: context.width * 0.34,
-                height: context.width * 0.34,
-                fit: BoxFit.contain,
-              ),
-            ),
+            child: BrandLogoBadge(size: context.width * 0.34),
           ),
-          28.szH,
+          26.szH,
           Text(
             LocaleKeys.splashWelcomeTitle,
             textAlign: TextAlign.center,
@@ -163,7 +83,7 @@ class _SplashContent extends StatelessWidget {
           LoadingButton(
             title: LocaleKeys.startNow,
             color: AppColors.white,
-            textColor: AppColors.secondary800,
+            textColor: AppColors.primary,
             borderRadius: AppCircular.r16,
             onTap: () =>
                 context.read<SplashCubit>().proceedToNextScreen(context),

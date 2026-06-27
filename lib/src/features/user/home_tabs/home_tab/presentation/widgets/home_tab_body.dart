@@ -13,23 +13,19 @@ class _HomeTabBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const HomeHeaderWidget(),
-            17.szH,
-            Padding(
-              padding:  EdgeInsets.symmetric(horizontal: 30.w),
-              child: const _HomeHeroOfferWidget(),
-            ),
-
-             14.szH,
-            const _HomeStatsSection(),
-           
-            16.szH,
-            Padding(
-              padding: EdgeInsets.only(right: 18.w, left: 69.w),
-              child: const _HomeDiscoverButton(),
-            ),
-            24.szH,
-            const _HomeCategoriesSection(),
-            24.szH,
+            22.szH,
+            const _HomeBannersSection(),
+            26.szH,
+            if (FlavorConfig.isProvider)
+              // Provider home → incoming requests to quote.
+              const _HomeProviderRequestsSection()
+            else ...[
+              // Client home → services + top providers.
+              const _HomeCategoriesSection(),
+              26.szH,
+              const _HomeTopProvidersSection(),
+            ],
+            28.szH,
           ],
         ),
       ),

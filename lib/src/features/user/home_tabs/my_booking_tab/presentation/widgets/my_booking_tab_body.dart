@@ -8,67 +8,37 @@ class _MyBookingTabBody extends StatefulWidget {
 }
 
 class _MyBookingTabBodyState extends State<_MyBookingTabBody> {
-  int _selectedTab = 0;
-  int _completedSubtab = 0;
-
-  static const int _completedTabIndex = 3;
-
-  static const List<BookingStatus?> _tabFilters = [
-    BookingStatus.pending,
-    BookingStatus.approvedPendingPayment,
-    BookingStatus.current,
-    BookingStatus.completed,
-  ];
+  /// Currently selected status filter (null = show all orders).
+  BookingStatus? _filter;
 
   @override
   Widget build(BuildContext context) {
-    final all = BookingEntity.mockData;
-    final filter = _tabFilters[_selectedTab];
-    final filtered = _selectedTab == _completedTabIndex
-        ? all.where((b) =>
-            b.status ==
-            (_completedSubtab == 0
-                ? BookingStatus.cancelled
-                : BookingStatus.completed)).toList()
-        : all.where((b) => b.status == filter).toList();
-
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Column(
-          children: [
-            _MyBookingHeader(
-              onFilterTap: () => FilterBottomSheet.show(context),
-            ),
-            18.szH,
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: _MyBookingTabChips(
-                selected: _selectedTab,
-                onSelected: (i) => setState(() => _selectedTab = i),
-              ),
-            ),
-            if (_selectedTab == _completedTabIndex) ...[
-              14.szH,
-              _MyBookingCompletedSubtabs(
-                selected: _completedSubtab,
-                onSelected: (i) => setState(() => _completedSubtab = i),
-              ),
-            ],
-            16.szH,
-            Expanded(
-              child: filtered.isEmpty
-                  ? const _EmptyBookings()
-                  : ListView.separated(
-                      padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 100.h),
-                      itemCount: filtered.length,
-                      separatorBuilder: (_, _) => 12.szH,
-                      itemBuilder: (_, i) =>
-                          _MyBookingCard(booking: filtered[i]),
-                    ),
-            ),
-          ],
+        const _MyBookingHeader(),
+        16.szH,
+        _MyBookingTabChips(
+          onChanged: (status) => setState(() => _filter = status),
         ),
-       
+        16.szH,
+        Expanded(
+          child: ValueListenableBuilder<List<BookingEntity>>(
+            valueListenable: OrdersStore.instance.orders,
+            builder: (context, all, _) {
+              final filtered = _filter == null
+                  ? all
+                  : all.where((b) => b.status == _filter).toList();
+              if (filtered.isEmpty) return const _EmptyBookings();
+              return ListView.separated(
+                padding: EdgeInsetsDirectional.fromSTEB(16.w, 0, 16.w, 100.h),
+                itemCount: filtered.length,
+                separatorBuilder: (_, _) => 12.szH,
+                itemBuilder: (_, i) => _MyBookingCard(booking: filtered[i]),
+              );
+            },
+          ),
+        ),
       ],
     );
   }
@@ -84,32 +54,44 @@ class _EmptyBookings extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 80.r,
-            height: 80.r,
-            decoration: const BoxDecoration(
+            width: 96.r,
+            height: 96.r,
+            decoration: BoxDecoration(
               color: AppColors.primary50,
-              shape: BoxShape.circle,
+              borderRadius: BorderRadius.circular(AppCircular.r20 + 4),
             ),
-            child: Icon(
-              Icons.event_busy_outlined,
-              size: 40.r,
-              color: AppColors.primary,
+            child: Center(
+              child: Container(
+                width: 64.r,
+                height: 64.r,
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Icon(
+                    Icons.event_busy_rounded,
+                    size: 32.r,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
             ),
           ),
-          18.szH,
+          20.szH,
           Text(
             LocaleKeys.myBookingEmptyTitle,
             textAlign: TextAlign.center,
-            style: context.textStyle.s14.bold.setMainTextColor,
+            style: context.textStyle.s16.bold.setMainTextColor,
           ),
           8.szH,
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30.w),
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 40.w),
             child: Text(
               LocaleKeys.myBookingEmptyDesc,
               textAlign: TextAlign.center,
-              style: context.textStyle.s12.regular.copyWith(
-                color: AppColors.greyDarkActive,
+              style: context.textStyle.s13.regular.copyWith(
+                color: AppColors.neutral600,
               ),
             ),
           ),

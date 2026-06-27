@@ -15,37 +15,24 @@ class InvoiceActions extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        GestureDetector(
-          onTap: onDownload,
-          behavior: HitTestBehavior.opaque,
-          child: Container(
-            height: 54.h,
-            decoration: BoxDecoration(
-              gradient: AppColors.gradient,
-              borderRadius: BorderRadius.circular(AppCircular.r16),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.30),
-                  offset: const Offset(0, 6),
-                  blurRadius: 16,
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  LocaleKeys.paymentSuccessDownloadInvoice,
-                  style: context.textStyle.s16.bold.setWhiteColor,
-                ),
-                9.szW,
-                Icon(
-                  Icons.file_download_outlined,
-                  size: 20.r,
-                  color: AppColors.white,
-                ),
-              ],
-            ),
+        LoadingButton.withWidget(
+          height: 54.h,
+          borderRadius: AppCircular.r16,
+          onTap: () async => onDownload(),
+          titleAsWidget: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                LocaleKeys.paymentSuccessDownloadInvoice,
+                style: context.textStyle.s16.bold.setWhiteColor,
+              ),
+              9.szW,
+              Icon(
+                Icons.file_download_outlined,
+                size: 20.r,
+                color: AppColors.white,
+              ),
+            ],
           ),
         ),
         12.szH,

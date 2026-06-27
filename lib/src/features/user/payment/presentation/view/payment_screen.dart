@@ -28,7 +28,11 @@ class PaymentScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const PaymentWarningBanner(),
+                    14.szH,
                     BookingProviderSummaryCard(booking: booking),
+                    14.szH,
+                    PaymentAmountCard(invoice: booking.invoice),
                     14.szH,
                     PaymentInvoiceCard(
                       invoice: booking.invoice,
@@ -36,8 +40,6 @@ class PaymentScreen extends StatelessWidget {
                     ),
                     14.szH,
                     const PaymentMethodSection(),
-                    14.szH,
-                    const PaymentWarningBanner(),
                   ],
                 ),
               ),

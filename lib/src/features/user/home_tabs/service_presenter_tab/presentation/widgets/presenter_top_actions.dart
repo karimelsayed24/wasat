@@ -8,48 +8,20 @@ class _PresenterTopActions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            _CircleAction(
-                icon: AppAssets.svg.appSvg.notification.svg(
-                      color: AppColors.primary,
-                    
-                ),
-                onTap: () {},
-            ),
-            8.szW,
-            _CircleAction(icon: AppAssets.svg.appSvg.search.svg(
-                  color: AppColors.primary,
-            ), onTap: () {}, active: true),
-           
-            
-          ],
+        Text(
+          LocaleKeys.presentersTitle,
+          style: context.textStyle.s18.bold.setMainTextColor,
         ),
-        10.szH,
+        14.szH,
         Row(
           children: [
-              Text(
-                LocaleKeys.presentersTitle,
-                style: context.textStyle.s16.bold,
-              ),
-            const Spacer(),
-             GestureDetector(
-                onTap: () => HomeParams.instance.updateNavValue(2),
-             child:  AppAssets.svg.appSvg.map.svg(
-                  color: AppColors.primary,),),
-             8.szW,
-            GestureDetector(
+            const Expanded(child: _PresenterSearchField()),
+            10.szW,
+            _SquareAction(
+              icon: Icons.tune_rounded,
+              filled: true,
               onTap: () => FilterBottomSheet.show(context),
-              behavior: HitTestBehavior.opaque,
-              child: Icon(
-                Icons.tune,
-                size: 22.r,
-                color: AppColors.primary,
-              ),
             ),
-            
-           
           ],
         ),
       ],
@@ -57,16 +29,54 @@ class _PresenterTopActions extends StatelessWidget {
   }
 }
 
-class _CircleAction extends StatelessWidget {
-  const _CircleAction({
+class _PresenterSearchField extends StatelessWidget {
+  const _PresenterSearchField();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 48.h,
+      padding: EdgeInsets.symmetric(horizontal: 14.w),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(AppCircular.r20),
+        border: Border.all(color: AppColors.border),
+        boxShadow: [AppColors.containerShadow],
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.search_rounded, size: 20.r, color: AppColors.neutral400),
+          10.szW,
+          Expanded(
+            child: TextField(
+              style: context.textStyle.s13.regular.setMainTextColor,
+              cursorColor: AppColors.primary,
+              decoration: InputDecoration(
+                isCollapsed: true,
+                border: InputBorder.none,
+                hintText: LocaleKeys.homeSearchHint,
+                hintStyle: context.textStyle.s13.regular.copyWith(
+                  color: AppColors.neutral400,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SquareAction extends StatelessWidget {
+  const _SquareAction({
     required this.icon,
     required this.onTap,
-    this.active = false,
+    this.filled = false,
   });
 
-  final Widget icon;
+  final IconData icon;
   final VoidCallback onTap;
-  final bool active;
+  final bool filled;
 
   @override
   Widget build(BuildContext context) {
@@ -74,14 +84,19 @@ class _CircleAction extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        width: 30.r,
-        height: 30.r,
-        padding: EdgeInsets.all(6.r),
+        width: 48.r,
+        height: 48.r,
         decoration: BoxDecoration(
-          color: AppColors.grey1,
-          borderRadius: BorderRadius.circular(10.r),
+          color: filled ? AppColors.primary50 : AppColors.white,
+          borderRadius: BorderRadius.circular(AppCircular.r12),
+          border: Border.all(
+            color: filled ? AppColors.primary50 : AppColors.border,
+          ),
+          boxShadow: filled ? null : [AppColors.containerShadow],
         ),
-        child: icon,
+        child: Center(
+          child: Icon(icon, size: 22.r, color: AppColors.primary),
+        ),
       ),
     );
   }

@@ -56,19 +56,3 @@ class HomeCategoryEntity {
     ),
   ];
 }
-
-class HomeStatEntity {
-  final String title;
-  final int count;
-  final Color background;
-  final Color foreground;
-  final IconData icon;
-
-  const HomeStatEntity({
-    required this.title,
-    required this.count,
-    required this.background,
-    required this.foreground,
-    required this.icon,
-  });
-}

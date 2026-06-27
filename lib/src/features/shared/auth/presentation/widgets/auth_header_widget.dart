@@ -16,44 +16,31 @@ class _AuthHeaderWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-           if (showBack)
+          if (showBack)
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => Go.back(),
               child: Container(
-                width: 32.r,
-                height: 32.r,
+                width: 40.r,
+                height: 40.r,
                 decoration: BoxDecoration(
                   color: AppColors.white,
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 4,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  border: Border.all(color: AppColors.border),
+                  boxShadow: [AppColors.containerShadow],
                 ),
                 alignment: Alignment.center,
                 child: Icon(
                   Icons.arrow_back_ios_rounded,
-                  size: 14.r,
+                  size: 15.r,
                   color: AppColors.main,
                 ),
               ),
             )
           else
-            SizedBox(width: 32.r),
-          Expanded(
-            child: Center(
-              child: AppAssets.svg.appSvg.appLogo.image(
-                height: 60.r,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-             const LanguageSwitchWidget(),
-         
+            SizedBox(width: 40.r),
+          const Spacer(),
+          const LanguageSwitchWidget(),
         ],
       ),
     );

@@ -2,17 +2,32 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Flutter (mock data)",
+      "name": "👤 User · Mock data",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "toolArgs": ["--dart-define=USE_MOCK=true"]
+      "toolArgs": ["--flavor", "user", "--dart-define=USE_MOCK=true"]
     },
     {
-      "name": "Flutter (real API)",
+      "name": "👤 User · Real API",
       "request": "launch",
       "type": "dart",
-      "program": "lib/main.dart"
+      "program": "lib/main.dart",
+      "toolArgs": ["--flavor", "user"]
+    },
+    {
+      "name": "🛠️ Provider · Mock data",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--flavor", "provider", "--dart-define=USE_MOCK=true"]
+    },
+    {
+      "name": "🛠️ Provider · Real API",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--flavor", "provider"]
     }
   ]
 }
